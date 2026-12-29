@@ -1,0 +1,213 @@
+/**
+ * Modo Daltónico - Estilos.
+ *
+ * El modo NO cambia los colores de los elementos: aplica un filtro SVG
+ * (feColorMatrix de daltonización) sobre el elemento raíz. Las matrices
+ * redistribuyen la información del canal que el usuario no percibe hacia
+ * los canales que sí percibe. Cada fila suma 1, por lo que blancos, negros
+ * y grises (texto sobre fondo) quedan intactos: se conserva la legibilidad
+ * y la jerarquía visual.
+ *
+ * El filtro se aplica sobre <html>: en el elemento raíz no crea un nuevo
+ * bloque contenedor, así que los elementos position: fixed del tema y de
+ * otros plugins siguen funcionando.
+ */
+
+/* Variables: personalizables desde el tema sin editar este archivo. */
+:root {
+	--md-loaded: 1;
+	--md-z-index: 1040;
+	--md-offset: 16px;
+	--md-gap: 8px;
+	--md-radius: 22px;
+	--md-height: 44px;
+	--md-font-size: 13px;
+	--md-bg: #1f1f1f;
+	--md-fg: #ffffff;
+	--md-border: #ffffff;
+	--md-accent-bg: #ffffff;
+	--md-accent-fg: #000000;
+	--md-focus: #ffbf00;
+	--md-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+	--md-reserved-space: 72px;
+}
+
+/* ---------- Filtros de corrección ---------- */
+
+html.md-active.md-protanopia {
+	-webkit-filter: url('#md-filter-protanopia');
+	filter: url('#md-filter-protanopia');
+}
+
+html.md-active.md-deuteranopia {
+	-webkit-filter: url('#md-filter-deuteranopia');
+	filter: url('#md-filter-deuteranopia');
+}
+
+html.md-active.md-tritanopia {
+	-webkit-filter: url('#md-filter-tritanopia');
+	filter: url('#md-filter-tritanopia');
+}
+
+/* Contenedor de definiciones SVG: no ocupa espacio ni tapa contenido. */
+.md-svg-defs {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+/* Reserva espacio al final de la página para que el widget no tape contenido. */
+body.md-has-widget {
+	padding-bottom: var(--md-reserved-space);
+}
+
+/* ---------- Widget flotante ---------- */
+
+.md-widget {
+	position: fixed;
+	right: var(--md-offset);
+	bottom: var(--md-offset);
+	z-index: var(--md-z-index);
+	display: flex;
+	align-items: center;
+	gap: var(--md-gap);
+	max-width: calc(100vw - (2 * var(--md-offset)));
+	min-height: var(--md-height);
+	padding: 4px 6px;
+	border: 2px solid var(--md-border);
+	border-radius: var(--md-radius);
+	background: var(--md-bg);
+	box-shadow: var(--md-shadow);
+	color: var(--md-fg);
+	font-size: var(--md-font-size);
+	line-height: 1.3;
+	box-sizing: border-box;
+}
+
+.md-widget *,
+.md-widget *::before,
+.md-widget *::after {
+	box-sizing: border-box;
+}
+
+.md-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	margin: 0;
+	padding: 4px 12px;
+	border: 2px solid var(--md-fg);
+	border-radius: 16px;
+	background: transparent;
+	color: var(--md-fg);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.md-toggle[aria-pressed='true'] {
+	background: var(--md-accent-bg);
+	color: var(--md-accent-fg);
+}
+
+.md-toggle-icon {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+}
+
+.md-toggle[aria-pressed='true'] .md-toggle-icon {
+	background: currentColor;
+}
+
+.md-select {
+	min-height: 32px;
+	max-width: 170px;
+	margin: 0;
+	padding: 2px 6px;
+	border: 2px solid var(--md-fg);
+	border-radius: 4px;
+	background: var(--md-bg);
+	color: var(--md-fg);
+	font: inherit;
+}
+
+.md-select:disabled {
+	opacity: 0.6;
+}
+
+/* Indicador de modo activo (RF4). */
+.md-badge {
+	padding: 2px 8px;
+	border: 1px solid var(--md-fg);
+	border-radius: 10px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.md-badge[hidden] {
+	display: none;
+}
+
+.md-toggle:focus,
+.md-select:focus {
+	outline: 3px solid var(--md-focus);
+	outline-offset: 2px;
+}
+
+/* Texto solo para lectores de pantalla. */
+.md-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Pantallas pequeñas: el indicador se compacta para no tapar contenido. */
+@media (max-width: 600px) {
+	.md-badge {
+		max-width: 120px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.md-select {
+		max-width: 120px;
+	}
+}
+
+/* Alto contraste del sistema operativo. */
+@media (forced-colors: active) {
+	.md-widget,
+	.md-toggle,
+	.md-select,
+	.md-badge {
+		border-color: CanvasText;
+	}
+}
+
+/* Impresión: sin filtro ni widget. */
+@media print {
+	html.md-active {
+		-webkit-filter: none !important;
+		filter: none !important;
+	}
+
+	.md-widget {
+		display: none !important;
+	}
+
+	body.md-has-widget {
+		padding-bottom: 0;
+	}
+}

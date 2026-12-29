@@ -1,0 +1,30 @@
+<?php
+/**
+ * Modo Daltónico - English strings.
+ */
+
+$s_plugin_ModoDaltonico_nombre = 'Color Blind Mode';
+$s_plugin_ModoDaltonico_descripcion = 'Accessible color correction filters (protanopia, deuteranopia, tritanopia) with a floating toggle button and an active-mode indicator.';
+$s_plugin_ModoDaltonico_activar = 'Enable';
+$s_plugin_ModoDaltonico_desactivar = 'Disable';
+$s_plugin_ModoDaltonico_protanopia = 'Protanopia (red)';
+$s_plugin_ModoDaltonico_deuteranopia = 'Deuteranopia (green)';
+$s_plugin_ModoDaltonico_tritanopia = 'Tritanopia (blue)';
+$s_plugin_ModoDaltonico_guardar = 'Save';
+$s_plugin_ModoDaltonico_cancelar = 'Cancel';
+$s_plugin_ModoDaltonico_modo_activo = 'Color blind mode: ON';
+$s_plugin_ModoDaltonico_modo_inactivo = 'Color blind mode: OFF';
+$s_plugin_ModoDaltonico_indicador_activo = 'Active';
+$s_plugin_ModoDaltonico_configuracion = 'Color Blind Mode';
+$s_plugin_ModoDaltonico_activado = 'Enabled';
+$s_plugin_ModoDaltonico_desactivado = 'Disabled';
+
+$s_plugin_ModoDaltonico_activacion_plugin = 'Plugin activation';
+$s_plugin_ModoDaltonico_ayuda_activacion_plugin = 'When disabled, the floating button and filters are not loaded for anyone.';
+$s_plugin_ModoDaltonico_activacion_inicial = 'Initial state of the mode';
+$s_plugin_ModoDaltonico_ayuda_activacion_inicial = 'Used only when the browser has no saved preference yet.';
+$s_plugin_ModoDaltonico_tipo_contraste = 'Default contrast type';
+$s_plugin_ModoDaltonico_ayuda_tipo_contraste = 'Each user can change it from the floating button; the choice is stored in their browser.';
+$s_plugin_ModoDaltonico_selector_modo = 'Color blindness type';
+$s_plugin_ModoDaltonico_ayuda_boton = 'Turn color correction on or off. Your choice is remembered in this browser.';
+$s_plugin_ModoDaltonico_guardado = 'Configuration saved.';
